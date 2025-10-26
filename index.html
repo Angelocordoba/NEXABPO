@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEXA BPO - Prototipo Selección de Personal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">NEXA BPO — Plataforma de Selección (Prototipo)</div>
+    <div class="actions">
+      <select id="roleSwitch" title="Simular rol">
+        <option value="guest">Visitante</option>
+        <option value="candidate">Candidato</option>
+        <option value="recruiter">Reclutador</option>
+        <option value="manager">Jefe de Área</option>
+        <option value="admin">Administrador</option>
+      </select>
+      <button id="btnOpenRegister">Registrar</button>
+      <button id="btnOpenLogin">Iniciar sesión</button>
+      <div id="currentUser" class="chip hidden"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <nav>
+        <ul>
+          <li><button class="nav-btn" data-view="home">Inicio</button></li>
+          <li><button class="nav-btn" data-view="vacancies">Vacantes</button></li>
+          <li><button class="nav-btn" data-view="myApplications">Mis postulaciones</button></li>
+          <li class="role-only recruiter hidden"><button class="nav-btn" data-view="createVacancy">Crear vacante</button></li>
+          <li class="role-only recruiter hidden"><button class="nav-btn" data-view="viewApplicants">Ver postulados</button></li>
+          <li class="role-only manager hidden"><button class="nav-btn" data-view="preselected">Preseleccionados</button></li>
+          <li class="role-only admin hidden"><button class="nav-btn" data-view="manageUsers">Gestionar usuarios</button></li>
+          <li class="role-only admin hidden"><button class="nav-btn" data-view="backups">Copias de seguridad</button></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <section class="content">
+      <!-- VISTAS -->
+      <div id="view-home" class="view active">
+        <h1>Bienvenido a NEXA BPO</h1>
+        <p>Prototipo para agilizar procesos de selección y sistematizar la contratación.</p>
+        <div class="cards">
+          <div class="card">
+            <h3>UC1 — Registrarse en el sistema</h3>
+            <p>Actor: Candidato — Crear cuenta y registrar datos personales y laborales.</p>
+          </div>
+          <div class="card">
+            <h3>UC8 — Crear vacante</h3>
+            <p>Actor: Reclutador — Registrar vacante con descripción y requisitos.</p>
+          </div>
+          <div class="card">
+            <h3>UC11 — Evaluar candidatos</h3>
+            <p>Actor: Reclutador — Calificar candidatos por pruebas o entrevistas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-vacancies" class="view">
+        <h2>Vacantes disponibles</h2>
+        <div id="vacanciesList" class="list"></div>
+      </div>
+
+      <div id="view-myApplications" class="view">
+        <h2>Mis postulaciones</h2>
+        <div id="myApplicationsList" class="list"></div>
+      </div>
+
+      <div id="view-createVacancy" class="view">
+        <h2>Crear nueva vacante</h2>
+        <form id="formCreateVacancy" class="form">
+          <label>Título <input type="text" id="vac-title" required></label>
+          <label>Descripción <textarea id="vac-desc" required></textarea></label>
+          <label>Requisitos (separados por coma) <input type="text" id="vac-req"></label>
+          <button type="submit">Publicar vacante</button>
+        </form>
+      </div>
+
+      <div id="view-viewApplicants" class="view">
+        <h2>Postulados por vacante</h2>
+        <div id="applicantsContainer"></div>
+      </div>
+
+      <div id="view-preselected" class="view">
+        <h2>Candidatos preseleccionados (Jefe de Área)</h2>
+        <div id="preselectedList" class="list"></div>
+      </div>
+
+      <div id="view-manageUsers" class="view">
+        <h2>Gestionar usuarios (Administrador)</h2>
+        <div id="usersList" class="list"></div>
+      </div>
+
+      <div id="view-backups" class="view">
+        <h2>Copias de seguridad</h2>
+        <p>Puedes exportar o importar los datos del prototipo (localStorage) para respaldo.</p>
+        <button id="btnExport">Exportar JSON</button>
+        <input type="file" id="inputImport" accept="application/json" />
+      </div>
+
+      <!-- Formularios/Modales invisibles -->
+      <div id="modal" class="modal hidden">
+        <div class="modal-inner">
+          <button class="close" id="modalClose">&times;</button>
+          <div id="modalContent"></div>
+        </div>
+      </div>
+
+      <!-- Caso de uso: tabla (incluir todos los UC dados por el usuario) -->
+      <div class="uc-table">
+        <h3>Casos de uso (resumen)</h3>
+        <table>
+          <thead>
+            <tr><th>Código</th><th>Nombre</th><th>Actor</th><th>Breve</th><th>Precondición</th><th>Poscondición</th></tr>
+          </thead>
+          <tbody id="ucTableBody">
+            <!-- Se rellena desde JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Prototipo para Análisis de Requerimientos — NEXA BPO — (Demo)</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
